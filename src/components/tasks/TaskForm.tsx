@@ -167,14 +167,14 @@ export function TaskForm({ task, isOpen, onClose, onSubmit, isLoading }: TaskFor
             <div className="space-y-2">
               <Label>Assign To</Label>
               <Select
-                value={watchAssignee || ''}
-                onValueChange={(value) => setValue('assigned_to_id', value)}
+                value={watchAssignee || '_unassigned'}
+                onValueChange={(value) => setValue('assigned_to_id', value === '_unassigned' ? '' : value)}
               >
                 <SelectTrigger>
                   <SelectValue placeholder="Select assignee" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">Unassigned</SelectItem>
+                  <SelectItem value="_unassigned">Unassigned</SelectItem>
                   {profiles?.map((profile) => (
                     <SelectItem key={profile.id} value={profile.id}>
                       {profile.full_name || profile.email}
