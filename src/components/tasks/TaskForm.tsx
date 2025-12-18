@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -57,14 +58,28 @@ export function TaskForm({ task, isOpen, onClose, onSubmit, isLoading }: TaskFor
   } = useForm<TaskFormData>({
     resolver: zodResolver(taskSchema),
     defaultValues: {
-      title: task?.title || '',
-      description: task?.description || '',
-      due_date: task?.due_date ? task.due_date.split('T')[0] : '',
-      priority: task?.priority || 'Medium',
-      status: task?.status || 'To Do',
-      assigned_to_id: task?.assigned_to_id || '',
+      title: '',
+      description: '',
+      due_date: '',
+      priority: 'Medium',
+      status: 'To Do',
+      assigned_to_id: '',
     },
   });
+
+  // Reset form when task changes or dialog opens
+  useEffect(() => {
+    if (isOpen) {
+      reset({
+        title: task?.title || '',
+        description: task?.description || '',
+        due_date: task?.due_date ? task.due_date.split('T')[0] : '',
+        priority: task?.priority || 'Medium',
+        status: task?.status || 'To Do',
+        assigned_to_id: task?.assigned_to_id || '',
+      });
+    }
+  }, [isOpen, task, reset]);
 
   const handleFormSubmit = (data: TaskFormData) => {
     const cleanedData = {
