@@ -32,7 +32,7 @@ URL : https://tasksflowsmanager.netlify.app/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/your-repo-name.git
+git clone https://github.com/rajtank4457/TaskFlow_Assignment_AbleSpace.git
 
 # Navigate to the project folder
 cd your-repo-name
